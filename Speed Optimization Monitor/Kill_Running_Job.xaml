@@ -1,0 +1,305 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Kill_Running_Job" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:mva="clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities" xmlns:njl="clr-namespace:Newtonsoft.Json.Linq;assembly=Newtonsoft.Json" xmlns:s="clr-namespace:System;assembly=mscorlib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=mscorlib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:v="clr-namespace:Vodafone_Egypt_Database_Logging;assembly=Vodafone-Egypt.Database.Logging" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<x:Members>
+<x:Property Name="orchestratorUrl" Type="InArgument(x:String)" />
+<x:Property Name="organizationUnitId" Type="InArgument(x:String)" />
+<x:Property Name="releaseName" Type="InArgument(x:String)" />
+<x:Property Name="waitTimeoutSeconds" Type="InArgument(x:Int32)" />
+<x:Property Name="pollIntervalSeconds" Type="InArgument(x:Int32)" />
+<x:Property Name="killedJobIds" Type="OutArgument(x:String)" />
+</x:Members>
+<mva:VisualBasic.Settings>
+<x:Null />
+</mva:VisualBasic.Settings>
+<sap2010:WorkflowViewState.IdRef>Kill_Running_Job_1</sap2010:WorkflowViewState.IdRef>
+<TextExpression.NamespacesForImplementation>
+<scg:List x:TypeArguments="x:String" Capacity="116">
+<x:String>System.Activities</x:String>
+<x:String>System.Activities.Statements</x:String>
+<x:String>System.Activities.Expressions</x:String>
+<x:String>System.Activities.Validation</x:String>
+<x:String>System.Activities.XamlIntegration</x:String>
+<x:String>Microsoft.VisualBasic</x:String>
+<x:String>Microsoft.VisualBasic.Activities</x:String>
+<x:String>System</x:String>
+<x:String>System.Collections</x:String>
+<x:String>System.Collections.Generic</x:String>
+<x:String>System.Data</x:String>
+<x:String>System.Diagnostics</x:String>
+<x:String>System.Drawing</x:String>
+<x:String>System.IO</x:String>
+<x:String>System.Linq</x:String>
+<x:String>System.Net.Mail</x:String>
+<x:String>System.Xml</x:String>
+<x:String>System.Xml.Linq</x:String>
+<x:String>UiPath.Core</x:String>
+<x:String>UiPath.Core.Activities</x:String>
+<x:String>System.Windows.Markup</x:String>
+<x:String>System.ComponentModel</x:String>
+<x:String>System.Runtime.Serialization</x:String>
+<x:String>System.Xml.Serialization</x:String>
+<x:String>UiPath.CSV</x:String>
+<x:String>UiPath.CSV.Activities</x:String>
+<x:String>System.Reflection</x:String>
+<x:String>System.Runtime.InteropServices</x:String>
+<x:String>UiPath.DataTableUtilities</x:String>
+<x:String>System.Collections.ObjectModel</x:String>
+<x:String>System.Activities.DynamicUpdate</x:String>
+<x:String>UiPath.UIAutomationNext.Enums</x:String>
+<x:String>UiPath.UIAutomationCore.Contracts</x:String>
+<x:String>UiPath.UIAutomationNext.Activities</x:String>
+<x:String>UiPath.Platform.ObjectLibrary</x:String>
+<x:String>UiPath.Shared.Activities</x:String>
+<x:String>System.Security</x:String>
+<x:String>UiPath.UIAutomationNext.Activities.Models</x:String>
+<x:String>UiPath.UIAutomationNext.Contracts</x:String>
+<x:String>UiPath.FTP</x:String>
+<x:String>UiPath.FTP.Activities</x:String>
+<x:String>UiPath.Mail</x:String>
+<x:String>UiPath.Mail.SMTP.Activities</x:String>
+<x:String>UiPath.Mail.Activities</x:String>
+<x:String>UiPath.Platform.ResourceHandling</x:String>
+<x:String>UiPath.Database</x:String>
+<x:String>Vodafone_Egypt_Database_Logging</x:String>
+<x:String>System.Net</x:String>
+<x:String>UiPath.Mail.Activities.Business.HtmlEditor</x:String>
+<x:String>UiPath.Mail.Activities.Business</x:String>
+<x:String>Newtonsoft.Json.Linq</x:String>
+<x:String>Newtonsoft.Json</x:String>
+<x:String>System.Dynamic</x:String>
+<x:String>System.Collections.Specialized</x:String>
+<x:String>UiPath.Web</x:String>
+<x:String>UiPath.Web.Activities</x:String>
+<x:String>UiPath.Database.Activities</x:String>
+<x:String>Microsoft.VisualBasic.CompilerServices</x:String>
+<x:String>UiPath.Core.Activities.Orchestrator</x:String>
+<x:String>Microsoft.Exchange.WebServices.Data</x:String>
+<x:String>UiPath.Mail.Exchange</x:String>
+<x:String>UiPath.Mail.Exchange.Activities</x:String>
+<x:String>UiPath.Shared.Activities.ConnectionService.Contracts</x:String>
+<x:String>System.Text.RegularExpressions</x:String>
+<x:String>UiPath.Excel</x:String>
+<x:String>UiPath.Excel.Activities</x:String>
+</scg:List>
+</TextExpression.NamespacesForImplementation>
+<TextExpression.ReferencesForImplementation>
+<scg:List x:TypeArguments="AssemblyReference" Capacity="90">
+<AssemblyReference>Microsoft.Bcl.AsyncInterfaces</AssemblyReference>
+<AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+<AssemblyReference>mscorlib</AssemblyReference>
+<AssemblyReference>Newtonsoft.Json</AssemblyReference>
+<AssemblyReference>NPOI</AssemblyReference>
+<AssemblyReference>PresentationCore</AssemblyReference>
+<AssemblyReference>PresentationFramework</AssemblyReference>
+<AssemblyReference>System</AssemblyReference>
+<AssemblyReference>System.Activities</AssemblyReference>
+<AssemblyReference>System.ComponentModel.Composition</AssemblyReference>
+<AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+<AssemblyReference>System.Core</AssemblyReference>
+<AssemblyReference>System.Data</AssemblyReference>
+<AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+<AssemblyReference>System.Drawing</AssemblyReference>
+<AssemblyReference>System.Linq</AssemblyReference>
+<AssemblyReference>System.Memory</AssemblyReference>
+<AssemblyReference>System.ObjectModel</AssemblyReference>
+<AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+<AssemblyReference>System.Runtime.Serialization</AssemblyReference>
+<AssemblyReference>System.ServiceModel</AssemblyReference>
+<AssemblyReference>System.ValueTuple</AssemblyReference>
+<AssemblyReference>System.Xaml</AssemblyReference>
+<AssemblyReference>System.Xml</AssemblyReference>
+<AssemblyReference>System.Xml.Linq</AssemblyReference>
+<AssemblyReference>UiPath.Database</AssemblyReference>
+<AssemblyReference>UiPath.Database.Activities</AssemblyReference>
+<AssemblyReference>UiPath.Excel</AssemblyReference>
+<AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+<AssemblyReference>UiPath.FTP</AssemblyReference>
+<AssemblyReference>UiPath.FTP.Activities</AssemblyReference>
+<AssemblyReference>UiPath.Mail</AssemblyReference>
+<AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+<AssemblyReference>UiPath.Mail.Activities.Design</AssemblyReference>
+<AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+<AssemblyReference>UiPath.Platform</AssemblyReference>
+<AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+<AssemblyReference>UiPath.System.Activities</AssemblyReference>
+<AssemblyReference>UiPath.System.Activities.Design</AssemblyReference>
+<AssemblyReference>UiPath.Testing.Activities</AssemblyReference>
+<AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+<AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+<AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+<AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+<AssemblyReference>UiPath.Web</AssemblyReference>
+<AssemblyReference>UiPath.Web.Activities</AssemblyReference>
+<AssemblyReference>Vodafone-Egypt.Database.Logging</AssemblyReference>
+<AssemblyReference>WindowsBase</AssemblyReference>
+<AssemblyReference>System.Collections.Immutable</AssemblyReference>
+<AssemblyReference>Microsoft.Exchange.WebServices</AssemblyReference>
+<AssemblyReference>Microsoft.Exchange.WebServices.Auth</AssemblyReference>
+<AssemblyReference>System.Runtime.WindowsRuntime</AssemblyReference>
+<AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+</scg:List>
+</TextExpression.ReferencesForImplementation>
+<Sequence DisplayName="Kill Running Speed Optimization Job">
+<Sequence.Variables>
+<Variable x:TypeArguments="x:String" Name="token" />
+<Variable x:TypeArguments="x:String" Name="response_content" />
+<Variable x:TypeArguments="x:Int32" Name="response_code" />
+<Variable x:TypeArguments="njl:JObject" Name="jobsJson" />
+<Variable x:TypeArguments="scg:List(x:Int64)" Name="jobIds" />
+<Variable x:TypeArguments="x:Int32" Name="activeCount" Default="1" />
+<Variable x:TypeArguments="s:DateTime" Name="waitStart" />
+</Sequence.Variables>
+<ui:LogMessage DisplayName="Log Message" Level="Info" Message="[&quot;Checking for running jobs of release '&quot; + releaseName + &quot;'&quot;]" />
+<ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="GetAuthenticationToken7.xaml - Invoke Workflow File" UnSafe="False" WorkflowFileName="GetAuthenticationToken7.xaml">
+<ui:InvokeWorkflowFile.Arguments>
+<OutArgument x:TypeArguments="x:String" x:Key="token_Out">[token]</OutArgument>
+</ui:InvokeWorkflowFile.Arguments>
+</ui:InvokeWorkflowFile>
+<ui:HttpClient ConsumerKey="{x:Null}" ConsumerSecret="{x:Null}" ContinueOnError="{x:Null}" OAuth1Token="{x:Null}" OAuth1TokenSecret="{x:Null}" OAuth2Token="{x:Null}" Password="{x:Null}" ResourcePath="{x:Null}" ResponseHeaders="{x:Null}" SecureClientCertificatePassword="{x:Null}" SecurePassword="{x:Null}" Username="{x:Null}" AcceptFormat="ANY" Body="{x:Null}" BodyFormat="application/json" ClientCertificate="[Nothing]" ClientCertificatePassword="[Nothing]" DisplayName="HTTP Request - Get Running Jobs" EndPoint="[orchestratorUrl.TrimEnd(&quot;/&quot;c) + &quot;/odata/Jobs&quot;]" Method="GET" Result="[response_content]" StatusCode="[response_code]" TimeoutMS="30000">
+<ui:HttpClient.Attachments>
+<scg:Dictionary x:TypeArguments="x:String, InArgument(x:String)" />
+</ui:HttpClient.Attachments>
+<ui:HttpClient.Cookies>
+<scg:Dictionary x:TypeArguments="x:String, InArgument(x:String)" />
+</ui:HttpClient.Cookies>
+<ui:HttpClient.Headers>
+<InArgument x:TypeArguments="x:String" x:Key="Content-Type">application/json</InArgument>
+<InArgument x:TypeArguments="x:String" x:Key="x-uipath-organizationunitid">[organizationUnitId]</InArgument>
+<InArgument x:TypeArguments="x:String" x:Key="authorization">["Bearer "+token]</InArgument>
+</ui:HttpClient.Headers>
+<ui:HttpClient.Parameters>
+<scg:Dictionary x:TypeArguments="x:String, InArgument(x:String)">
+<InArgument x:TypeArguments="x:String" x:Key="$filter">["ReleaseName eq '" + releaseName.Replace("'", "''") + "' and (State eq 'Running' or State eq 'Suspended' or State eq 'Resumed')"]</InArgument>
+<InArgument x:TypeArguments="x:String" x:Key="$select">["Id,State,StartTime"]</InArgument>
+</scg:Dictionary>
+</ui:HttpClient.Parameters>
+<ui:HttpClient.UrlSegments>
+<scg:Dictionary x:TypeArguments="x:String, InArgument(x:String)" />
+</ui:HttpClient.UrlSegments>
+</ui:HttpClient>
+<ui:LogMessage DisplayName="Log Message" Level="Info" Message="[&quot;Running jobs response (&quot; + response_code.ToString + &quot;): &quot; + response_content]" />
+<If Condition="[response_code &lt;&gt; 200]">
+<If.Then>
+<Sequence>
+<Throw Exception="[New Exception(&quot;Get running jobs failed with status &quot; + response_code.ToString + &quot;: &quot; + response_content)]" />
+</Sequence>
+</If.Then>
+</If>
+<ui:DeserializeJson x:TypeArguments="njl:JObject" DisplayName="Deserialize JSON - Jobs" JsonObject="[jobsJson]" JsonString="[response_content]" />
+<Assign>
+<Assign.To>
+<OutArgument x:TypeArguments="scg:List(x:Int64)">[jobIds]</OutArgument>
+</Assign.To>
+<Assign.Value>
+<InArgument x:TypeArguments="scg:List(x:Int64)">[jobsJson("value").Select(Function(j) j("Id").ToObject(Of Int64)()).ToList()]</InArgument>
+</Assign.Value>
+</Assign>
+<Assign>
+<Assign.To>
+<OutArgument x:TypeArguments="x:String">[killedJobIds]</OutArgument>
+</Assign.To>
+<Assign.Value>
+<InArgument x:TypeArguments="x:String">[String.Join(",", jobIds)]</InArgument>
+</Assign.Value>
+</Assign>
+<If Condition="[jobIds.Count = 0]" DisplayName="Any running job?">
+<If.Then>
+<Sequence>
+<ui:LogMessage DisplayName="Log Message" Level="Info" Message="[&quot;No running Speed Optimization job found&quot;]" />
+</Sequence>
+</If.Then>
+<If.Else>
+<Sequence>
+<ui:LogMessage DisplayName="Log Message" Level="Warn" Message="[&quot;Killing Speed Optimization job(s): &quot; + killedJobIds]" />
+<ui:HttpClient ConsumerKey="{x:Null}" ConsumerSecret="{x:Null}" ContinueOnError="{x:Null}" OAuth1Token="{x:Null}" OAuth1TokenSecret="{x:Null}" OAuth2Token="{x:Null}" Password="{x:Null}" ResourcePath="{x:Null}" ResponseHeaders="{x:Null}" SecureClientCertificatePassword="{x:Null}" SecurePassword="{x:Null}" Username="{x:Null}" AcceptFormat="ANY" Body="[&quot;{&quot;&quot;jobIds&quot;&quot;:[&quot; + killedJobIds + &quot;],&quot;&quot;strategy&quot;&quot;:&quot;&quot;Kill&quot;&quot;}&quot;]" BodyFormat="application/json" ClientCertificate="[Nothing]" ClientCertificatePassword="[Nothing]" DisplayName="HTTP Request - Stop Jobs (Kill)" EndPoint="[orchestratorUrl.TrimEnd(&quot;/&quot;c) + &quot;/odata/Jobs/UiPath.Server.Configuration.OData.StopJobs&quot;]" Method="POST" Result="[response_content]" StatusCode="[response_code]" TimeoutMS="30000">
+<ui:HttpClient.Attachments>
+<scg:Dictionary x:TypeArguments="x:String, InArgument(x:String)" />
+</ui:HttpClient.Attachments>
+<ui:HttpClient.Cookies>
+<scg:Dictionary x:TypeArguments="x:String, InArgument(x:String)" />
+</ui:HttpClient.Cookies>
+<ui:HttpClient.Headers>
+<InArgument x:TypeArguments="x:String" x:Key="Content-Type">application/json</InArgument>
+<InArgument x:TypeArguments="x:String" x:Key="x-uipath-organizationunitid">[organizationUnitId]</InArgument>
+<InArgument x:TypeArguments="x:String" x:Key="authorization">["Bearer "+token]</InArgument>
+</ui:HttpClient.Headers>
+<ui:HttpClient.Parameters>
+<scg:Dictionary x:TypeArguments="x:String, InArgument(x:String)">
+</scg:Dictionary>
+</ui:HttpClient.Parameters>
+<ui:HttpClient.UrlSegments>
+<scg:Dictionary x:TypeArguments="x:String, InArgument(x:String)" />
+</ui:HttpClient.UrlSegments>
+</ui:HttpClient>
+<ui:LogMessage DisplayName="Log Message" Level="Info" Message="[&quot;Stop jobs response (&quot; + response_code.ToString + &quot;): &quot; + response_content]" />
+<If Condition="[response_code &lt; 200 OrElse response_code &gt;= 300]">
+<If.Then>
+<Sequence>
+<Throw Exception="[New Exception(&quot;Stop jobs failed with status &quot; + response_code.ToString + &quot;: &quot; + response_content)]" />
+</Sequence>
+</If.Then>
+</If>
+<Assign>
+<Assign.To>
+<OutArgument x:TypeArguments="s:DateTime">[waitStart]</OutArgument>
+</Assign.To>
+<Assign.Value>
+<InArgument x:TypeArguments="s:DateTime">[Now]</InArgument>
+</Assign.Value>
+</Assign>
+<DoWhile DisplayName="Wait Until Job Stopped" Condition="[activeCount &gt; 0 AndAlso (Now - waitStart).TotalSeconds &lt; waitTimeoutSeconds]">
+<Sequence DisplayName="Poll Job State">
+<Delay Duration="[TimeSpan.FromSeconds(pollIntervalSeconds)]" />
+<ui:HttpClient ConsumerKey="{x:Null}" ConsumerSecret="{x:Null}" ContinueOnError="{x:Null}" OAuth1Token="{x:Null}" OAuth1TokenSecret="{x:Null}" OAuth2Token="{x:Null}" Password="{x:Null}" ResourcePath="{x:Null}" ResponseHeaders="{x:Null}" SecureClientCertificatePassword="{x:Null}" SecurePassword="{x:Null}" Username="{x:Null}" AcceptFormat="ANY" Body="{x:Null}" BodyFormat="application/json" ClientCertificate="[Nothing]" ClientCertificatePassword="[Nothing]" DisplayName="HTTP Request - Get Active Jobs" EndPoint="[orchestratorUrl.TrimEnd(&quot;/&quot;c) + &quot;/odata/Jobs&quot;]" Method="GET" Result="[response_content]" StatusCode="[response_code]" TimeoutMS="30000">
+<ui:HttpClient.Attachments>
+<scg:Dictionary x:TypeArguments="x:String, InArgument(x:String)" />
+</ui:HttpClient.Attachments>
+<ui:HttpClient.Cookies>
+<scg:Dictionary x:TypeArguments="x:String, InArgument(x:String)" />
+</ui:HttpClient.Cookies>
+<ui:HttpClient.Headers>
+<InArgument x:TypeArguments="x:String" x:Key="Content-Type">application/json</InArgument>
+<InArgument x:TypeArguments="x:String" x:Key="x-uipath-organizationunitid">[organizationUnitId]</InArgument>
+<InArgument x:TypeArguments="x:String" x:Key="authorization">["Bearer "+token]</InArgument>
+</ui:HttpClient.Headers>
+<ui:HttpClient.Parameters>
+<scg:Dictionary x:TypeArguments="x:String, InArgument(x:String)">
+<InArgument x:TypeArguments="x:String" x:Key="$filter">["ReleaseName eq '" + releaseName.Replace("'", "''") + "' and (State eq 'Running' or State eq 'Suspended' or State eq 'Resumed' or State eq 'Stopping' or State eq 'Terminating')"]</InArgument>
+<InArgument x:TypeArguments="x:String" x:Key="$select">["Id,State"]</InArgument>
+</scg:Dictionary>
+</ui:HttpClient.Parameters>
+<ui:HttpClient.UrlSegments>
+<scg:Dictionary x:TypeArguments="x:String, InArgument(x:String)" />
+</ui:HttpClient.UrlSegments>
+</ui:HttpClient>
+<If Condition="[response_code &lt;&gt; 200]">
+<If.Then>
+<Sequence>
+<Throw Exception="[New Exception(&quot;Polling job state failed with status &quot; + response_code.ToString + &quot;: &quot; + response_content)]" />
+</Sequence>
+</If.Then>
+</If>
+<ui:DeserializeJson x:TypeArguments="njl:JObject" DisplayName="Deserialize JSON - Active Jobs" JsonObject="[jobsJson]" JsonString="[response_content]" />
+<Assign>
+<Assign.To>
+<OutArgument x:TypeArguments="x:Int32">[activeCount]</OutArgument>
+</Assign.To>
+<Assign.Value>
+<InArgument x:TypeArguments="x:Int32">[jobsJson("value").Count()]</InArgument>
+</Assign.Value>
+</Assign>
+<ui:LogMessage DisplayName="Log Message" Level="Info" Message="[&quot;Active Speed Optimization jobs after kill: &quot; + activeCount.ToString]" />
+</Sequence>
+</DoWhile>
+<If Condition="[activeCount &gt; 0]">
+<If.Then>
+<Sequence>
+<Throw Exception="[New Exception(&quot;Speed Optimization job(s) &quot; + killedJobIds + &quot; still active after &quot; + waitTimeoutSeconds.ToString + &quot; seconds; new run not started&quot;)]" />
+</Sequence>
+</If.Then>
+</If>
+<ui:LogMessage DisplayName="Log Message" Level="Info" Message="[&quot;Speed Optimization job(s) &quot; + killedJobIds + &quot; stopped&quot;]" />
+</Sequence>
+</If.Else>
+</If>
+</Sequence>
+</Activity>

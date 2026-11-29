@@ -1,0 +1,22 @@
+{
+  "landlinesTable": "[RPA_Statistics].[dbo].[SpeedOptimization_Landlines]",
+  "monitorLogTable": "[RPA_Statistics].[dbo].[SpeedOptimization_Monitor_Log]",
+  "runDateFormat": "yyyy-MM-dd",
+  "dayCutoverHour": 7,
+  "inactivityMinutes": 60,
+  "failureRateThreshold": 0.1,
+  "numberOfSequences": 4,
+  "maxRetriggersPerRunDate": 2,
+  "orchestratorUrl": "https://hq-rpaorchest.internal.eg.vodafone.com",
+  "organizationUnitId": "28",
+  "speedOptimizationReleaseKey": "462530ca-edbc-48ab-9f9c-733a5f77521d",
+  "speedOptimizationReleaseName": "TE Bitstream Speed Optimization parallel_sequence",
+  "bitstreamAccount": "Bitstream_Mazen",
+  "retriggerFolder": "\\\\172.30.53.227\\UiPath Studio WorkPlace\\TE Bitstream Speed Optimization - parallel sequence\\input\\retrigger",
+  "killWaitTimeoutSeconds": 300,
+  "killPollIntervalSeconds": 15,
+  "notifyTo": "mazen.ehababoali@vodafone.com.eg",
+  "smtpServer": "10.230.30.32",
+  "smtpPort": 25,
+  "mailFrom": "RPA.Robot@vodafone.com"
+}
