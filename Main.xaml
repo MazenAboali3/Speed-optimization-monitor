@@ -1,0 +1,617 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Main" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:mva="clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities" xmlns:njl="clr-namespace:Newtonsoft.Json.Linq;assembly=Newtonsoft.Json" xmlns:s="clr-namespace:System;assembly=mscorlib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=mscorlib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:v="clr-namespace:Vodafone_Egypt_Database_Logging;assembly=Vodafone-Egypt.Database.Logging" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<mva:VisualBasic.Settings>
+<x:Null />
+</mva:VisualBasic.Settings>
+<sap2010:WorkflowViewState.IdRef>Main_1</sap2010:WorkflowViewState.IdRef>
+<TextExpression.NamespacesForImplementation>
+<scg:List x:TypeArguments="x:String" Capacity="116">
+<x:String>System.Activities</x:String>
+<x:String>System.Activities.Statements</x:String>
+<x:String>System.Activities.Expressions</x:String>
+<x:String>System.Activities.Validation</x:String>
+<x:String>System.Activities.XamlIntegration</x:String>
+<x:String>Microsoft.VisualBasic</x:String>
+<x:String>Microsoft.VisualBasic.Activities</x:String>
+<x:String>System</x:String>
+<x:String>System.Collections</x:String>
+<x:String>System.Collections.Generic</x:String>
+<x:String>System.Data</x:String>
+<x:String>System.Diagnostics</x:String>
+<x:String>System.Drawing</x:String>
+<x:String>System.IO</x:String>
+<x:String>System.Linq</x:String>
+<x:String>System.Net.Mail</x:String>
+<x:String>System.Xml</x:String>
+<x:String>System.Xml.Linq</x:String>
+<x:String>UiPath.Core</x:String>
+<x:String>UiPath.Core.Activities</x:String>
+<x:String>System.Windows.Markup</x:String>
+<x:String>System.ComponentModel</x:String>
+<x:String>System.Runtime.Serialization</x:String>
+<x:String>System.Xml.Serialization</x:String>
+<x:String>UiPath.CSV</x:String>
+<x:String>UiPath.CSV.Activities</x:String>
+<x:String>System.Reflection</x:String>
+<x:String>System.Runtime.InteropServices</x:String>
+<x:String>UiPath.DataTableUtilities</x:String>
+<x:String>System.Collections.ObjectModel</x:String>
+<x:String>System.Activities.DynamicUpdate</x:String>
+<x:String>UiPath.UIAutomationNext.Enums</x:String>
+<x:String>UiPath.UIAutomationCore.Contracts</x:String>
+<x:String>UiPath.UIAutomationNext.Activities</x:String>
+<x:String>UiPath.Platform.ObjectLibrary</x:String>
+<x:String>UiPath.Shared.Activities</x:String>
+<x:String>System.Security</x:String>
+<x:String>UiPath.UIAutomationNext.Activities.Models</x:String>
+<x:String>UiPath.UIAutomationNext.Contracts</x:String>
+<x:String>UiPath.FTP</x:String>
+<x:String>UiPath.FTP.Activities</x:String>
+<x:String>UiPath.Mail</x:String>
+<x:String>UiPath.Mail.SMTP.Activities</x:String>
+<x:String>UiPath.Mail.Activities</x:String>
+<x:String>UiPath.Platform.ResourceHandling</x:String>
+<x:String>UiPath.Database</x:String>
+<x:String>Vodafone_Egypt_Database_Logging</x:String>
+<x:String>System.Net</x:String>
+<x:String>UiPath.Mail.Activities.Business.HtmlEditor</x:String>
+<x:String>UiPath.Mail.Activities.Business</x:String>
+<x:String>Newtonsoft.Json.Linq</x:String>
+<x:String>Newtonsoft.Json</x:String>
+<x:String>System.Dynamic</x:String>
+<x:String>System.Collections.Specialized</x:String>
+<x:String>UiPath.Web</x:String>
+<x:String>UiPath.Web.Activities</x:String>
+<x:String>UiPath.Database.Activities</x:String>
+<x:String>Microsoft.VisualBasic.CompilerServices</x:String>
+<x:String>UiPath.Core.Activities.Orchestrator</x:String>
+<x:String>Microsoft.Exchange.WebServices.Data</x:String>
+<x:String>UiPath.Mail.Exchange</x:String>
+<x:String>UiPath.Mail.Exchange.Activities</x:String>
+<x:String>UiPath.Shared.Activities.ConnectionService.Contracts</x:String>
+<x:String>System.Text.RegularExpressions</x:String>
+<x:String>UiPath.Excel</x:String>
+<x:String>UiPath.Excel.Activities</x:String>
+</scg:List>
+</TextExpression.NamespacesForImplementation>
+<TextExpression.ReferencesForImplementation>
+<scg:List x:TypeArguments="AssemblyReference" Capacity="90">
+<AssemblyReference>Microsoft.Bcl.AsyncInterfaces</AssemblyReference>
+<AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+<AssemblyReference>mscorlib</AssemblyReference>
+<AssemblyReference>Newtonsoft.Json</AssemblyReference>
+<AssemblyReference>NPOI</AssemblyReference>
+<AssemblyReference>PresentationCore</AssemblyReference>
+<AssemblyReference>PresentationFramework</AssemblyReference>
+<AssemblyReference>System</AssemblyReference>
+<AssemblyReference>System.Activities</AssemblyReference>
+<AssemblyReference>System.ComponentModel.Composition</AssemblyReference>
+<AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+<AssemblyReference>System.Core</AssemblyReference>
+<AssemblyReference>System.Data</AssemblyReference>
+<AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+<AssemblyReference>System.Drawing</AssemblyReference>
+<AssemblyReference>System.Linq</AssemblyReference>
+<AssemblyReference>System.Memory</AssemblyReference>
+<AssemblyReference>System.ObjectModel</AssemblyReference>
+<AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+<AssemblyReference>System.Runtime.Serialization</AssemblyReference>
+<AssemblyReference>System.ServiceModel</AssemblyReference>
+<AssemblyReference>System.ValueTuple</AssemblyReference>
+<AssemblyReference>System.Xaml</AssemblyReference>
+<AssemblyReference>System.Xml</AssemblyReference>
+<AssemblyReference>System.Xml.Linq</AssemblyReference>
+<AssemblyReference>UiPath.Database</AssemblyReference>
+<AssemblyReference>UiPath.Database.Activities</AssemblyReference>
+<AssemblyReference>UiPath.Excel</AssemblyReference>
+<AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+<AssemblyReference>UiPath.FTP</AssemblyReference>
+<AssemblyReference>UiPath.FTP.Activities</AssemblyReference>
+<AssemblyReference>UiPath.Mail</AssemblyReference>
+<AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+<AssemblyReference>UiPath.Mail.Activities.Design</AssemblyReference>
+<AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+<AssemblyReference>UiPath.Platform</AssemblyReference>
+<AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+<AssemblyReference>UiPath.System.Activities</AssemblyReference>
+<AssemblyReference>UiPath.System.Activities.Design</AssemblyReference>
+<AssemblyReference>UiPath.Testing.Activities</AssemblyReference>
+<AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+<AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+<AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+<AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+<AssemblyReference>UiPath.Web</AssemblyReference>
+<AssemblyReference>UiPath.Web.Activities</AssemblyReference>
+<AssemblyReference>Vodafone-Egypt.Database.Logging</AssemblyReference>
+<AssemblyReference>WindowsBase</AssemblyReference>
+<AssemblyReference>System.Collections.Immutable</AssemblyReference>
+<AssemblyReference>Microsoft.Exchange.WebServices</AssemblyReference>
+<AssemblyReference>Microsoft.Exchange.WebServices.Auth</AssemblyReference>
+<AssemblyReference>System.Runtime.WindowsRuntime</AssemblyReference>
+<AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+</scg:List>
+</TextExpression.ReferencesForImplementation>
+<Sequence DisplayName="Speed Optimization Monitor">
+<Sequence.Variables>
+<Variable x:TypeArguments="njl:JObject" Name="config" />
+<Variable x:TypeArguments="x:String" Name="configText" />
+<Variable x:TypeArguments="x:String" Name="configPath" Default="Config.json" />
+<Variable x:TypeArguments="ui:DatabaseConnection" Name="db_conn" />
+<Variable x:TypeArguments="x:String" Name="targetDate" />
+<Variable x:TypeArguments="x:String" Name="landlinesTable" />
+<Variable x:TypeArguments="x:String" Name="monitorLogTable" />
+<Variable x:TypeArguments="x:Int32" Name="numberOfSequences" />
+<Variable x:TypeArguments="sd:DataTable" Name="summaryDT" />
+<Variable x:TypeArguments="x:Int32" Name="totalRows" />
+<Variable x:TypeArguments="x:Int32" Name="nullCount" />
+<Variable x:TypeArguments="x:Int32" Name="successCount" />
+<Variable x:TypeArguments="x:Int32" Name="failedCount" />
+<Variable x:TypeArguments="x:String" Name="lastActivity" />
+<Variable x:TypeArguments="x:Boolean" Name="isStale" />
+<Variable x:TypeArguments="x:Double" Name="failureRate" />
+<Variable x:TypeArguments="x:Boolean" Name="shouldRetrigger" Default="False" />
+<Variable x:TypeArguments="x:Boolean" Name="includeNull" Default="False" />
+<Variable x:TypeArguments="x:String" Name="reason" />
+<Variable x:TypeArguments="sd:DataTable" Name="retriggerCountDT" />
+<Variable x:TypeArguments="x:Int32" Name="retriggerCount" />
+<Variable x:TypeArguments="sd:DataTable" Name="retriggerDT" />
+<Variable x:TypeArguments="scg:List(sd:DataTable)" Name="sequenceTables" />
+<Variable x:TypeArguments="x:String" Name="killedJobIds" />
+<Variable x:TypeArguments="x:Int32" Name="apiStatusCode" />
+</Sequence.Variables>
+<TryCatch DisplayName="Try Catch - Monitor">
+<TryCatch.Try>
+<Sequence DisplayName="Monitor">
+<ui:ReadTextFile File="{x:Null}" Content="[configText]" DisplayName="Read Config" FileName="[configPath]" />
+<ui:DeserializeJson x:TypeArguments="njl:JObject" DisplayName="Deserialize Config" JsonObject="[config]" JsonString="[configText]" />
+<Assign>
+<Assign.To>
+<OutArgument x:TypeArguments="x:String">[landlinesTable]</OutArgument>
+</Assign.To>
+<Assign.Value>
+<InArgument x:TypeArguments="x:String">[config("landlinesTable").ToString]</InArgument>
+</Assign.Value>
+</Assign>
+<Assign>
+<Assign.To>
+<OutArgument x:TypeArguments="x:String">[monitorLogTable]</OutArgument>
+</Assign.To>
+<Assign.Value>
+<InArgument x:TypeArguments="x:String">[config("monitorLogTable").ToString]</InArgument>
+</Assign.Value>
+</Assign>
+<Assign>
+<Assign.To>
+<OutArgument x:TypeArguments="x:Int32">[numberOfSequences]</OutArgument>
+</Assign.To>
+<Assign.Value>
+<InArgument x:TypeArguments="x:Int32">[config("numberOfSequences").ToObject(Of Int32)()]</InArgument>
+</Assign.Value>
+</Assign>
+<If Condition="[numberOfSequences &lt;&gt; 4]">
+<If.Then>
+<Sequence>
+<Throw Exception="[New Exception(&quot;numberOfSequences is &quot; + numberOfSequences.ToString + &quot; but retriggerSpeed7 / Speed Optimization take exactly 4 sequence inputs&quot;)]" />
+</Sequence>
+</If.Then>
+</If>
+<Assign>
+<Assign.To>
+<OutArgument x:TypeArguments="x:String">[targetDate]</OutArgument>
+</Assign.To>
+<Assign.Value>
+<InArgument x:TypeArguments="x:String">[If(Now.Hour &lt; config("dayCutoverHour").ToObject(Of Int32)(), Now.AddDays(-1), Now).ToString(config("runDateFormat").ToString)]</InArgument>
+</Assign.Value>
+</Assign>
+<ui:LogMessage DisplayName="Log Message" Level="Info" Message="[&quot;Speed Optimization Monitor started. Target run date: &quot; + targetDate]" />
+<TryCatch DisplayName="Try Catch - Start DB Connection">
+<TryCatch.Try>
+<Sequence>
+<v:Start_RPA_Database_Connection DisplayName="Start RPA Database Connection" db_conn="[db_conn]" />
+</Sequence>
+</TryCatch.Try>
+<TryCatch.Catches>
+<Catch x:TypeArguments="s:Exception">
+<ActivityAction x:TypeArguments="s:Exception">
+<ActivityAction.Argument>
+<DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+</ActivityAction.Argument>
+<Sequence>
+<ui:LogMessage DisplayName="Log Message" Level="Error" Message="[&quot;Failed to open RPA database connection: &quot; + exception.Message]" />
+<Rethrow />
+</Sequence>
+</ActivityAction>
+</Catch>
+</TryCatch.Catches>
+</TryCatch>
+<TryCatch DisplayName="Try Catch - Run Summary Query">
+<TryCatch.Try>
+<Sequence>
+<ui:ExecuteQuery ContinueOnError="{x:Null}" TimeoutMS="{x:Null}" CommandType="Text" DataTable="[summaryDT]" DisplayName="Execute Query - Run Summary" ExistingDbConnection="[db_conn]" Sql="[&quot;SELECT COUNT(*) AS total_rows, ISNULL(SUM(CASE WHEN [status] IS NULL THEN 1 ELSE 0 END), 0) AS null_count, ISNULL(SUM(CASE WHEN [status] = 'success' THEN 1 ELSE 0 END), 0) AS success_count, ISNULL(SUM(CASE WHEN [status] = 'failed' THEN 1 ELSE 0 END), 0) AS failed_count, CONVERT(VARCHAR(19), COALESCE(MAX([processing_date]), MAX([insertion_date])), 120) AS last_activity, CASE WHEN COUNT(*) &gt; 0 AND COALESCE(MAX([processing_date]), MAX([insertion_date])) &lt; DATEADD(MINUTE, -@inactivityMinutes, GETDATE()) THEN 1 ELSE 0 END AS is_stale FROM &quot; + landlinesTable + &quot; WHERE CAST([insertion_date] AS DATE) = CAST(@runDate AS DATE)&quot;]">
+<ui:ExecuteQuery.Parameters>
+<scg:Dictionary x:TypeArguments="x:String, Argument">
+<InArgument x:TypeArguments="x:String" x:Key="runDate">[targetDate]</InArgument>
+<InArgument x:TypeArguments="x:Int32" x:Key="inactivityMinutes">[config("inactivityMinutes").ToObject(Of Int32)()]</InArgument>
+</scg:Dictionary>
+</ui:ExecuteQuery.Parameters>
+</ui:ExecuteQuery>
+<Assign>
+<Assign.To>
+<OutArgument x:TypeArguments="x:Int32">[totalRows]</OutArgument>
+</Assign.To>
+<Assign.Value>
+<InArgument x:TypeArguments="x:Int32">[Convert.ToInt32(summaryDT.Rows(0)("total_rows"))]</InArgument>
+</Assign.Value>
+</Assign>
+<Assign>
+<Assign.To>
+<OutArgument x:TypeArguments="x:Int32">[nullCount]</OutArgument>
+</Assign.To>
+<Assign.Value>
+<InArgument x:TypeArguments="x:Int32">[Convert.ToInt32(summaryDT.Rows(0)("null_count"))]</InArgument>
+</Assign.Value>
+</Assign>
+<Assign>
+<Assign.To>
+<OutArgument x:TypeArguments="x:Int32">[successCount]</OutArgument>
+</Assign.To>
+<Assign.Value>
+<InArgument x:TypeArguments="x:Int32">[Convert.ToInt32(summaryDT.Rows(0)("success_count"))]</InArgument>
+</Assign.Value>
+</Assign>
+<Assign>
+<Assign.To>
+<OutArgument x:TypeArguments="x:Int32">[failedCount]</OutArgument>
+</Assign.To>
+<Assign.Value>
+<InArgument x:TypeArguments="x:Int32">[Convert.ToInt32(summaryDT.Rows(0)("failed_count"))]</InArgument>
+</Assign.Value>
+</Assign>
+<Assign>
+<Assign.To>
+<OutArgument x:TypeArguments="x:String">[lastActivity]</OutArgument>
+</Assign.To>
+<Assign.Value>
+<InArgument x:TypeArguments="x:String">[summaryDT.Rows(0)("last_activity").ToString]</InArgument>
+</Assign.Value>
+</Assign>
+<Assign>
+<Assign.To>
+<OutArgument x:TypeArguments="x:Boolean">[isStale]</OutArgument>
+</Assign.To>
+<Assign.Value>
+<InArgument x:TypeArguments="x:Boolean">[Convert.ToInt32(summaryDT.Rows(0)("is_stale")) = 1]</InArgument>
+</Assign.Value>
+</Assign>
+<ui:LogMessage DisplayName="Log Message" Level="Info" Message="[&quot;Run &quot; + targetDate + &quot;: total=&quot; + totalRows.ToString + &quot;, success=&quot; + successCount.ToString + &quot;, failed=&quot; + failedCount.ToString + &quot;, NULL=&quot; + nullCount.ToString + &quot;, last activity=&quot; + lastActivity + &quot;, stalled=&quot; + isStale.ToString]" />
+</Sequence>
+</TryCatch.Try>
+<TryCatch.Catches>
+<Catch x:TypeArguments="s:Exception">
+<ActivityAction x:TypeArguments="s:Exception">
+<ActivityAction.Argument>
+<DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+</ActivityAction.Argument>
+<Sequence>
+<ui:LogMessage DisplayName="Log Message" Level="Error" Message="[&quot;Run summary query failed: &quot; + exception.Message]" />
+<Rethrow />
+</Sequence>
+</ActivityAction>
+</Catch>
+</TryCatch.Catches>
+</TryCatch>
+<If Condition="[totalRows = 0]" DisplayName="Rows exist for target date?">
+<If.Then>
+<Sequence>
+<ui:LogMessage DisplayName="Log Message" Level="Info" Message="[&quot;No landlines in DB for target date &quot; + targetDate + &quot; - nothing to monitor&quot;]" />
+</Sequence>
+</If.Then>
+<If.Else>
+<Sequence>
+<If Condition="[Not isStale]" DisplayName="Run stalled?">
+<If.Then>
+<Sequence>
+<ui:LogMessage DisplayName="Log Message" Level="Info" Message="[&quot;Run &quot; + targetDate + &quot; is active (last activity &quot; + lastActivity + &quot;) - no action&quot;]" />
+</Sequence>
+</If.Then>
+<If.Else>
+<Sequence>
+<ui:LogMessage DisplayName="Log Message" Level="Warn" Message="[&quot;No processing for &quot; + config(&quot;inactivityMinutes&quot;).ToString + &quot; minutes on run &quot; + targetDate + &quot; (last activity &quot; + lastActivity + &quot;). success=&quot; + successCount.ToString + &quot;, failed=&quot; + failedCount.ToString + &quot;, NULL=&quot; + nullCount.ToString]" />
+<If Condition="[nullCount &gt; 0]" DisplayName="Any NULL status rows?">
+<If.Then>
+<Sequence>
+<Assign>
+<Assign.To>
+<OutArgument x:TypeArguments="x:Boolean">[shouldRetrigger]</OutArgument>
+</Assign.To>
+<Assign.Value>
+<InArgument x:TypeArguments="x:Boolean">[True]</InArgument>
+</Assign.Value>
+</Assign>
+<Assign>
+<Assign.To>
+<OutArgument x:TypeArguments="x:Boolean">[includeNull]</OutArgument>
+</Assign.To>
+<Assign.Value>
+<InArgument x:TypeArguments="x:Boolean">[True]</InArgument>
+</Assign.Value>
+</Assign>
+<Assign>
+<Assign.To>
+<OutArgument x:TypeArguments="x:String">[reason]</OutArgument>
+</Assign.To>
+<Assign.Value>
+<InArgument x:TypeArguments="x:String">["Stalled: " + nullCount.ToString + " unprocessed (NULL) and " + failedCount.ToString + " failed landlines"]</InArgument>
+</Assign.Value>
+</Assign>
+</Sequence>
+</If.Then>
+<If.Else>
+<Sequence>
+<Assign>
+<Assign.To>
+<OutArgument x:TypeArguments="x:Double">[failureRate]</OutArgument>
+</Assign.To>
+<Assign.Value>
+<InArgument x:TypeArguments="x:Double">[If(successCount + failedCount = 0, 0, failedCount / (successCount + failedCount))]</InArgument>
+</Assign.Value>
+</Assign>
+<ui:LogMessage DisplayName="Log Message" Level="Info" Message="[&quot;No NULL rows. Failure rate &quot; + (failureRate * 100).ToString(&quot;0.00&quot;) + &quot;% (threshold &quot; + (config(&quot;failureRateThreshold&quot;).ToObject(Of Double)() * 100).ToString(&quot;0.00&quot;) + &quot;%)&quot;]" />
+<If Condition="[failedCount &gt; 0 AndAlso failureRate &gt;= config(&quot;failureRateThreshold&quot;).ToObject(Of Double)()]">
+<If.Then>
+<Sequence>
+<Assign>
+<Assign.To>
+<OutArgument x:TypeArguments="x:Boolean">[shouldRetrigger]</OutArgument>
+</Assign.To>
+<Assign.Value>
+<InArgument x:TypeArguments="x:Boolean">[True]</InArgument>
+</Assign.Value>
+</Assign>
+<Assign>
+<Assign.To>
+<OutArgument x:TypeArguments="x:Boolean">[includeNull]</OutArgument>
+</Assign.To>
+<Assign.Value>
+<InArgument x:TypeArguments="x:Boolean">[False]</InArgument>
+</Assign.Value>
+</Assign>
+<Assign>
+<Assign.To>
+<OutArgument x:TypeArguments="x:String">[reason]</OutArgument>
+</Assign.To>
+<Assign.Value>
+<InArgument x:TypeArguments="x:String">["High failure rate: " + (failureRate * 100).ToString("0.00") + "% (" + failedCount.ToString + " failed)"]</InArgument>
+</Assign.Value>
+</Assign>
+</Sequence>
+</If.Then>
+<If.Else>
+<Sequence>
+<ui:LogMessage DisplayName="Log Message" Level="Info" Message="[&quot;Failure rate below threshold - no re-trigger&quot;]" />
+</Sequence>
+</If.Else>
+</If>
+</Sequence>
+</If.Else>
+</If>
+</Sequence>
+</If.Else>
+</If>
+</Sequence>
+</If.Else>
+</If>
+<If Condition="[shouldRetrigger]" DisplayName="Re-trigger needed?">
+<If.Then>
+<Sequence>
+<TryCatch DisplayName="Try Catch - Retrigger Count Query">
+<TryCatch.Try>
+<Sequence>
+<ui:ExecuteQuery ContinueOnError="{x:Null}" TimeoutMS="{x:Null}" CommandType="Text" DataTable="[retriggerCountDT]" DisplayName="Execute Query - Retriggers For Run Date" ExistingDbConnection="[db_conn]" Sql="[&quot;SELECT COUNT(*) AS retrigger_count FROM &quot; + monitorLogTable + &quot; WHERE [run_date] = CAST(@runDate AS DATE)&quot;]">
+<ui:ExecuteQuery.Parameters>
+<scg:Dictionary x:TypeArguments="x:String, Argument">
+<InArgument x:TypeArguments="x:String" x:Key="runDate">[targetDate]</InArgument>
+</scg:Dictionary>
+</ui:ExecuteQuery.Parameters>
+</ui:ExecuteQuery>
+<Assign>
+<Assign.To>
+<OutArgument x:TypeArguments="x:Int32">[retriggerCount]</OutArgument>
+</Assign.To>
+<Assign.Value>
+<InArgument x:TypeArguments="x:Int32">[Convert.ToInt32(retriggerCountDT.Rows(0)("retrigger_count"))]</InArgument>
+</Assign.Value>
+</Assign>
+</Sequence>
+</TryCatch.Try>
+<TryCatch.Catches>
+<Catch x:TypeArguments="s:Exception">
+<ActivityAction x:TypeArguments="s:Exception">
+<ActivityAction.Argument>
+<DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+</ActivityAction.Argument>
+<Sequence>
+<ui:LogMessage DisplayName="Log Message" Level="Error" Message="[&quot;Failed to read monitor log: &quot; + exception.Message]" />
+<Rethrow />
+</Sequence>
+</ActivityAction>
+</Catch>
+</TryCatch.Catches>
+</TryCatch>
+<If Condition="[retriggerCount &gt;= config(&quot;maxRetriggersPerRunDate&quot;).ToObject(Of Int32)()]" DisplayName="Re-trigger limit reached?">
+<If.Then>
+<Sequence>
+<ui:LogMessage DisplayName="Log Message" Level="Warn" Message="[&quot;Re-trigger limit reached for &quot; + targetDate + &quot; (&quot; + retriggerCount.ToString + &quot;) - not re-triggering&quot;]" />
+<ui:SendMail Bcc="{x:Null}" Cc="{x:Null}" Email="{x:Null}" MailMessage="{x:Null}" Name="{x:Null}" Password="{x:Null}" ReplyTo="{x:Null}" SecurePassword="{x:Null}" TimeoutMS="{x:Null}" UseOAuth="{x:Null}" Body="[&quot;Run &quot; + targetDate + &quot; needs a re-trigger (&quot; + reason + &quot;) but it was already re-triggered &quot; + retriggerCount.ToString + &quot; time(s), the configured maximum. Please check it manually.&quot;]" DisplayName="Send SMTP Mail Message - Retrigger Limit" EnableSSL="True" From="[config(&quot;mailFrom&quot;).ToString]" IgnoreCRL="False" IsBodyHtml="True" Port="[config(&quot;smtpPort&quot;).ToObject(Of Int32)()]" SecureConnection="Auto" Server="[config(&quot;smtpServer&quot;).ToString]" Subject="[&quot;TE.Bitstream Speed Optimization Monitor - re-trigger limit reached &quot; + targetDate]" To="[config(&quot;notifyTo&quot;).ToString]">
+<ui:SendMail.Files>
+<scg:List x:TypeArguments="InArgument(x:String)" Capacity="4" />
+</ui:SendMail.Files>
+</ui:SendMail>
+</Sequence>
+</If.Then>
+<If.Else>
+<Sequence>
+<TryCatch DisplayName="Try Catch - Select Landlines To Reprocess">
+<TryCatch.Try>
+<Sequence>
+<ui:ExecuteQuery ContinueOnError="{x:Null}" TimeoutMS="{x:Null}" CommandType="Text" DataTable="[retriggerDT]" DisplayName="Execute Query - Failed / NULL Landlines" ExistingDbConnection="[db_conn]" Sql="[&quot;SELECT [Landline], [TE_Profile], [sequence_number], [MSAN_IP], [MSAN_VENDOR], [MSAN_VENDOR_Id], [data_port], [data_slot], [shelf] FROM &quot; + landlinesTable + &quot; WHERE CAST([insertion_date] AS DATE) = CAST(@runDate AS DATE) AND ([status] = 'failed' OR (@includeNull = 1 AND [status] IS NULL)) ORDER BY [sequence_number], [id]&quot;]">
+<ui:ExecuteQuery.Parameters>
+<scg:Dictionary x:TypeArguments="x:String, Argument">
+<InArgument x:TypeArguments="x:String" x:Key="runDate">[targetDate]</InArgument>
+<InArgument x:TypeArguments="x:Int32" x:Key="includeNull">[If(includeNull, 1, 0)]</InArgument>
+</scg:Dictionary>
+</ui:ExecuteQuery.Parameters>
+</ui:ExecuteQuery>
+<ui:LogMessage DisplayName="Log Message" Level="Info" Message="[&quot;Landlines selected for re-processing: &quot; + retriggerDT.Rows.Count.ToString + &quot; (includeNull=&quot; + includeNull.ToString + &quot;)&quot;]" />
+</Sequence>
+</TryCatch.Try>
+<TryCatch.Catches>
+<Catch x:TypeArguments="s:Exception">
+<ActivityAction x:TypeArguments="s:Exception">
+<ActivityAction.Argument>
+<DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+</ActivityAction.Argument>
+<Sequence>
+<ui:LogMessage DisplayName="Log Message" Level="Error" Message="[&quot;Failed to select landlines to re-process: &quot; + exception.Message]" />
+<Rethrow />
+</Sequence>
+</ActivityAction>
+</Catch>
+</TryCatch.Catches>
+</TryCatch>
+<ui:InvokeCode ContinueOnError="{x:Null}" Code="' Line parameters saved by Speed Optimization (empty = it calls the Search API for that landline)&#xA;Dim lineParamColumns As String() = {&quot;MSAN_IP&quot;, &quot;MSAN_VENDOR&quot;, &quot;MSAN_VENDOR_Id&quot;, &quot;data_port&quot;, &quot;data_slot&quot;, &quot;shelf&quot;}&#xA;sequenceTables = New List(Of DataTable)&#xA;For s As Integer = 1 To numberOfSequences&#xA;    Dim dt As New DataTable(&quot;Sequence&quot; &amp; s.ToString)&#xA;    dt.Columns.Add(&quot;Landline&quot;, GetType(String))&#xA;    dt.Columns.Add(&quot;TE_Profile&quot;, GetType(String))&#xA;    For Each lineParamColumn As String In lineParamColumns&#xA;        dt.Columns.Add(lineParamColumn, GetType(String))&#xA;    Next&#xA;    sequenceTables.Add(dt)&#xA;Next&#xA;For Each r As DataRow In retriggerDT.Rows&#xA;    Dim s As Integer = Convert.ToInt32(r(&quot;sequence_number&quot;))&#xA;    If s &lt; 1 OrElse s &gt; numberOfSequences Then&#xA;        Throw New Exception(&quot;Landline &quot; &amp; r(&quot;Landline&quot;).ToString &amp; &quot; has sequence_number &quot; &amp; s.ToString &amp; &quot; outside 1..&quot; &amp; numberOfSequences.ToString)&#xA;    End If&#xA;    Dim newRow As DataRow = sequenceTables(s - 1).Rows.Add(r(&quot;Landline&quot;).ToString, If(r(&quot;TE_Profile&quot;) Is DBNull.Value, &quot;&quot;, r(&quot;TE_Profile&quot;).ToString))&#xA;    For Each lineParamColumn As String In lineParamColumns&#xA;        newRow(lineParamColumn) = If(r(lineParamColumn) Is DBNull.Value, &quot;&quot;, r(lineParamColumn).ToString)&#xA;    Next&#xA;Next" DisplayName="Invoke Code - Split By Sequence Number">
+<ui:InvokeCode.Arguments>
+<InArgument x:TypeArguments="sd:DataTable" x:Key="retriggerDT">[retriggerDT]</InArgument>
+<InArgument x:TypeArguments="x:Int32" x:Key="numberOfSequences">[numberOfSequences]</InArgument>
+<OutArgument x:TypeArguments="scg:List(sd:DataTable)" x:Key="sequenceTables">[sequenceTables]</OutArgument>
+</ui:InvokeCode.Arguments>
+</ui:InvokeCode>
+<ui:LogMessage DisplayName="Log Message" Level="Info" Message="[&quot;Rows per sequence: &quot; + String.Join(&quot;/&quot;, sequenceTables.Select(Function(t) t.Rows.Count.ToString))]" />
+<ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Kill_Running_Job.xaml - Invoke Workflow File" UnSafe="False" WorkflowFileName="Kill_Running_Job.xaml">
+<ui:InvokeWorkflowFile.Arguments>
+<InArgument x:TypeArguments="x:String" x:Key="orchestratorUrl">[config("orchestratorUrl").ToString]</InArgument>
+<InArgument x:TypeArguments="x:String" x:Key="organizationUnitId">[config("organizationUnitId").ToString]</InArgument>
+<InArgument x:TypeArguments="x:String" x:Key="releaseName">[config("speedOptimizationReleaseName").ToString]</InArgument>
+<InArgument x:TypeArguments="x:Int32" x:Key="waitTimeoutSeconds">[config("killWaitTimeoutSeconds").ToObject(Of Int32)()]</InArgument>
+<InArgument x:TypeArguments="x:Int32" x:Key="pollIntervalSeconds">[config("killPollIntervalSeconds").ToObject(Of Int32)()]</InArgument>
+<OutArgument x:TypeArguments="x:String" x:Key="killedJobIds">[killedJobIds]</OutArgument>
+</ui:InvokeWorkflowFile.Arguments>
+</ui:InvokeWorkflowFile>
+<ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="retriggerSpeed7.xaml - Invoke Workflow File" UnSafe="False" WorkflowFileName="retriggerSpeed7.xaml">
+<ui:InvokeWorkflowFile.Arguments>
+<InArgument x:TypeArguments="x:String" x:Key="bitstreamAcc">[config("bitstreamAccount").ToString]</InArgument>
+<InArgument x:TypeArguments="x:String" x:Key="runDate">[targetDate]</InArgument>
+<InArgument x:TypeArguments="sd:DataTable" x:Key="seq1_DT">[sequenceTables(0)]</InArgument>
+<InArgument x:TypeArguments="sd:DataTable" x:Key="seq2_DT">[sequenceTables(1)]</InArgument>
+<InArgument x:TypeArguments="sd:DataTable" x:Key="seq3_DT">[sequenceTables(2)]</InArgument>
+<InArgument x:TypeArguments="sd:DataTable" x:Key="seq4_DT">[sequenceTables(3)]</InArgument>
+<InArgument x:TypeArguments="x:String" x:Key="retriggerFolder">[config("retriggerFolder").ToString]</InArgument>
+<InArgument x:TypeArguments="x:String" x:Key="orchestratorUrl">[config("orchestratorUrl").ToString]</InArgument>
+<InArgument x:TypeArguments="x:String" x:Key="organizationUnitId">[config("organizationUnitId").ToString]</InArgument>
+<InArgument x:TypeArguments="x:String" x:Key="releaseKey">[config("speedOptimizationReleaseKey").ToString]</InArgument>
+<OutArgument x:TypeArguments="x:Int32" x:Key="response_code">[apiStatusCode]</OutArgument>
+</ui:InvokeWorkflowFile.Arguments>
+</ui:InvokeWorkflowFile>
+<TryCatch DisplayName="Try Catch - Write Monitor Log">
+<TryCatch.Try>
+<Sequence>
+<ui:ExecuteNonQuery AffectedRecords="{x:Null}" ContinueOnError="{x:Null}" TimeoutMS="{x:Null}" CommandType="Text" DisplayName="Execute Non Query - Insert Monitor Log" ExistingDbConnection="[db_conn]" Sql="[&quot;INSERT INTO &quot; + monitorLogTable + &quot; ([run_date], [reason], [failed_count], [null_count], [retriggered_count], [killed_job_ids], [api_status_code]) VALUES (CAST(@runDate AS DATE), @reason, @failedCount, @nullCount, @retriggeredCount, @killedJobIds, @apiStatusCode)&quot;]">
+<ui:ExecuteNonQuery.Parameters>
+<scg:Dictionary x:TypeArguments="x:String, Argument">
+<InArgument x:TypeArguments="x:String" x:Key="runDate">[targetDate]</InArgument>
+<InArgument x:TypeArguments="x:String" x:Key="reason">[reason]</InArgument>
+<InArgument x:TypeArguments="x:Int32" x:Key="failedCount">[failedCount]</InArgument>
+<InArgument x:TypeArguments="x:Int32" x:Key="nullCount">[If(includeNull, nullCount, 0)]</InArgument>
+<InArgument x:TypeArguments="x:Int32" x:Key="retriggeredCount">[retriggerDT.Rows.Count]</InArgument>
+<InArgument x:TypeArguments="x:String" x:Key="killedJobIds">[killedJobIds]</InArgument>
+<InArgument x:TypeArguments="x:Int32" x:Key="apiStatusCode">[apiStatusCode]</InArgument>
+</scg:Dictionary>
+</ui:ExecuteNonQuery.Parameters>
+</ui:ExecuteNonQuery>
+</Sequence>
+</TryCatch.Try>
+<TryCatch.Catches>
+<Catch x:TypeArguments="s:Exception">
+<ActivityAction x:TypeArguments="s:Exception">
+<ActivityAction.Argument>
+<DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+</ActivityAction.Argument>
+<Sequence>
+<ui:LogMessage DisplayName="Log Message" Level="Error" Message="[&quot;Re-trigger started but writing the monitor log failed: &quot; + exception.Message]" />
+<Rethrow />
+</Sequence>
+</ActivityAction>
+</Catch>
+</TryCatch.Catches>
+</TryCatch>
+<ui:LogMessage DisplayName="Log Message" Level="Info" Message="[&quot;Re-triggered Speed Optimization for &quot; + targetDate + &quot;: &quot; + reason]" />
+<TryCatch DisplayName="Try Catch - Retrigger Notification">
+<TryCatch.Try>
+<Sequence>
+<ui:SendMail Bcc="{x:Null}" Cc="{x:Null}" Email="{x:Null}" MailMessage="{x:Null}" Name="{x:Null}" Password="{x:Null}" ReplyTo="{x:Null}" SecurePassword="{x:Null}" TimeoutMS="{x:Null}" UseOAuth="{x:Null}" Body="[&quot;Run &quot; + targetDate + &quot; was re-triggered.&lt;br/&gt;Reason: &quot; + reason + &quot;&lt;br/&gt;Landlines re-processed: &quot; + retriggerDT.Rows.Count.ToString + &quot; (per sequence &quot; + String.Join(&quot;/&quot;, sequenceTables.Select(Function(t) t.Rows.Count.ToString)) + &quot;)&lt;br/&gt;Killed job(s): &quot; + If(String.IsNullOrEmpty(killedJobIds), &quot;none&quot;, killedJobIds) + &quot;&lt;br/&gt;StartJobs status: &quot; + apiStatusCode.ToString]" DisplayName="Send SMTP Mail Message - Retriggered" EnableSSL="True" From="[config(&quot;mailFrom&quot;).ToString]" IgnoreCRL="False" IsBodyHtml="True" Port="[config(&quot;smtpPort&quot;).ToObject(Of Int32)()]" SecureConnection="Auto" Server="[config(&quot;smtpServer&quot;).ToString]" Subject="[&quot;TE.Bitstream Speed Optimization Monitor - re-triggered &quot; + targetDate]" To="[config(&quot;notifyTo&quot;).ToString]">
+<ui:SendMail.Files>
+<scg:List x:TypeArguments="InArgument(x:String)" Capacity="4" />
+</ui:SendMail.Files>
+</ui:SendMail>
+</Sequence>
+</TryCatch.Try>
+<TryCatch.Catches>
+<Catch x:TypeArguments="s:Exception">
+<ActivityAction x:TypeArguments="s:Exception">
+<ActivityAction.Argument>
+<DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+</ActivityAction.Argument>
+<Sequence>
+<ui:LogMessage DisplayName="Log Message" Level="Warn" Message="[&quot;Retrigger notification mail failed: &quot; + exception.Message]" />
+</Sequence>
+</ActivityAction>
+</Catch>
+</TryCatch.Catches>
+</TryCatch>
+</Sequence>
+</If.Else>
+</If>
+</Sequence>
+</If.Then>
+</If>
+<ui:LogMessage DisplayName="Log Message" Level="Info" Message="[&quot;Speed Optimization Monitor finished&quot;]" />
+</Sequence>
+</TryCatch.Try>
+<TryCatch.Catches>
+<Catch x:TypeArguments="s:Exception">
+<ActivityAction x:TypeArguments="s:Exception">
+<ActivityAction.Argument>
+<DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+</ActivityAction.Argument>
+<Sequence>
+<ui:LogMessage DisplayName="Log Message" Level="Error" Message="[&quot;Speed Optimization Monitor failed: &quot; + exception.Source + &quot; : &quot; + exception.Message]" />
+<TryCatch DisplayName="Try Catch - Failure Notification">
+<TryCatch.Try>
+<Sequence>
+<ui:SendMail Bcc="{x:Null}" Cc="{x:Null}" Email="{x:Null}" MailMessage="{x:Null}" Name="{x:Null}" Password="{x:Null}" ReplyTo="{x:Null}" SecurePassword="{x:Null}" TimeoutMS="{x:Null}" UseOAuth="{x:Null}" Body="[&quot;Target run date: &quot; + targetDate + &quot;&lt;br/&gt;&quot; + exception.Source + &quot; : &quot; + exception.Message]" DisplayName="Send SMTP Mail Message - Monitor Failure" EnableSSL="True" From="[config(&quot;mailFrom&quot;).ToString]" IgnoreCRL="False" IsBodyHtml="True" Port="[config(&quot;smtpPort&quot;).ToObject(Of Int32)()]" SecureConnection="Auto" Server="[config(&quot;smtpServer&quot;).ToString]" Subject="[&quot;TE.Bitstream Speed Optimization Monitor - error&quot;]" To="[If(config Is Nothing, &quot;mazen.ehababoali@vodafone.com.eg&quot;, config(&quot;notifyTo&quot;).ToString)]">
+<ui:SendMail.Files>
+<scg:List x:TypeArguments="InArgument(x:String)" Capacity="4" />
+</ui:SendMail.Files>
+</ui:SendMail>
+</Sequence>
+</TryCatch.Try>
+<TryCatch.Catches>
+<Catch x:TypeArguments="s:Exception">
+<ActivityAction x:TypeArguments="s:Exception">
+<ActivityAction.Argument>
+<DelegateInArgument x:TypeArguments="s:Exception" Name="mailException" />
+</ActivityAction.Argument>
+<Sequence>
+<ui:LogMessage DisplayName="Log Message" Level="Warn" Message="[&quot;Failure notification mail failed: &quot; + mailException.Message]" />
+</Sequence>
+</ActivityAction>
+</Catch>
+</TryCatch.Catches>
+</TryCatch>
+<Rethrow />
+</Sequence>
+</ActivityAction>
+</Catch>
+</TryCatch.Catches>
+</TryCatch>
+</Sequence>
+</Activity>
