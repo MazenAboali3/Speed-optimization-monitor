@@ -157,6 +157,9 @@
 <Variable x:TypeArguments="scg:List(sd:DataTable)" Name="sequenceTables" />
 <Variable x:TypeArguments="x:String" Name="killedJobIds" />
 <Variable x:TypeArguments="x:Int32" Name="apiStatusCode" />
+<Variable x:TypeArguments="x:Boolean" Name="freshStart" Default="False" />
+<Variable x:TypeArguments="x:Boolean" Name="freshStarted" Default="False" />
+<Variable x:TypeArguments="x:String" Name="activeJobIds" />
 </Sequence.Variables>
 <TryCatch DisplayName="Try Catch - Monitor">
 <TryCatch.Try>
@@ -302,7 +305,42 @@
 <If Condition="[totalRows = 0]" DisplayName="Rows exist for target date?">
 <If.Then>
 <Sequence>
-<ui:LogMessage DisplayName="Log Message" Level="Info" Message="[&quot;No landlines in DB for target date &quot; + targetDate + &quot; - nothing to monitor&quot;]" />
+<If Condition="[targetDate = Now.ToString(config(&quot;runDateFormat&quot;).ToString)]" DisplayName="Target date is today?">
+<If.Then>
+<Sequence>
+<ui:LogMessage DisplayName="Log Message" Level="Warn" Message="[&quot;No landlines in DB for run date &quot; + targetDate + &quot; - Speed Optimization has not started; starting it from scratch&quot;]" />
+<Assign>
+<Assign.To>
+<OutArgument x:TypeArguments="x:Boolean">[shouldRetrigger]</OutArgument>
+</Assign.To>
+<Assign.Value>
+<InArgument x:TypeArguments="x:Boolean">[True]</InArgument>
+</Assign.Value>
+</Assign>
+<Assign>
+<Assign.To>
+<OutArgument x:TypeArguments="x:Boolean">[freshStart]</OutArgument>
+</Assign.To>
+<Assign.Value>
+<InArgument x:TypeArguments="x:Boolean">[True]</InArgument>
+</Assign.Value>
+</Assign>
+<Assign>
+<Assign.To>
+<OutArgument x:TypeArguments="x:String">[reason]</OutArgument>
+</Assign.To>
+<Assign.Value>
+<InArgument x:TypeArguments="x:String">["No landlines in DB for run date " + targetDate + " - started Speed Optimization from scratch (isRetrigger=false)"]</InArgument>
+</Assign.Value>
+</Assign>
+</Sequence>
+</If.Then>
+<If.Else>
+<Sequence>
+<ui:LogMessage DisplayName="Log Message" Level="Info" Message="[&quot;No landlines in DB for target date &quot; + targetDate + &quot; (previous day, before the &quot; + config(&quot;dayCutoverHour&quot;).ToString + &quot;:00 cutover) - a fresh start would process today's file, so no action&quot;]" />
+</Sequence>
+</If.Else>
+</If>
 </Sequence>
 </If.Then>
 <If.Else>
@@ -449,6 +487,90 @@
 </Sequence>
 </If.Then>
 <If.Else>
+<If Condition="[freshStart]" DisplayName="Fresh start or re-trigger?">
+<If.Then>
+<Sequence DisplayName="Start From Scratch">
+<ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Start_Fresh_Run.xaml - Invoke Workflow File" UnSafe="False" WorkflowFileName="Start_Fresh_Run.xaml">
+<ui:InvokeWorkflowFile.Arguments>
+<InArgument x:TypeArguments="x:String" x:Key="orchestratorUrl">[config("orchestratorUrl").ToString]</InArgument>
+<InArgument x:TypeArguments="x:String" x:Key="organizationUnitId">[config("organizationUnitId").ToString]</InArgument>
+<InArgument x:TypeArguments="x:String" x:Key="releaseName">[config("speedOptimizationReleaseName").ToString]</InArgument>
+<InArgument x:TypeArguments="x:String" x:Key="releaseKey">[config("speedOptimizationReleaseKey").ToString]</InArgument>
+<OutArgument x:TypeArguments="x:Boolean" x:Key="started">[freshStarted]</OutArgument>
+<OutArgument x:TypeArguments="x:String" x:Key="activeJobIds">[activeJobIds]</OutArgument>
+<OutArgument x:TypeArguments="x:Int32" x:Key="response_code">[apiStatusCode]</OutArgument>
+</ui:InvokeWorkflowFile.Arguments>
+</ui:InvokeWorkflowFile>
+<If Condition="[freshStarted]" DisplayName="Fresh run started?">
+<If.Then>
+<Sequence>
+<TryCatch DisplayName="Try Catch - Write Monitor Log">
+<TryCatch.Try>
+<Sequence>
+<ui:ExecuteNonQuery AffectedRecords="{x:Null}" ContinueOnError="{x:Null}" TimeoutMS="{x:Null}" CommandType="Text" DisplayName="Execute Non Query - Insert Monitor Log" ExistingDbConnection="[db_conn]" Sql="[&quot;INSERT INTO &quot; + monitorLogTable + &quot; ([run_date], [reason], [failed_count], [null_count], [retriggered_count], [killed_job_ids], [api_status_code]) VALUES (CAST(@runDate AS DATE), @reason, @failedCount, @nullCount, @retriggeredCount, @killedJobIds, @apiStatusCode)&quot;]">
+<ui:ExecuteNonQuery.Parameters>
+<scg:Dictionary x:TypeArguments="x:String, Argument">
+<InArgument x:TypeArguments="x:String" x:Key="runDate">[targetDate]</InArgument>
+<InArgument x:TypeArguments="x:String" x:Key="reason">[reason]</InArgument>
+<InArgument x:TypeArguments="x:Int32" x:Key="failedCount">[0]</InArgument>
+<InArgument x:TypeArguments="x:Int32" x:Key="nullCount">[0]</InArgument>
+<InArgument x:TypeArguments="x:Int32" x:Key="retriggeredCount">[0]</InArgument>
+<InArgument x:TypeArguments="x:String" x:Key="killedJobIds">[&quot;&quot;]</InArgument>
+<InArgument x:TypeArguments="x:Int32" x:Key="apiStatusCode">[apiStatusCode]</InArgument>
+</scg:Dictionary>
+</ui:ExecuteNonQuery.Parameters>
+</ui:ExecuteNonQuery>
+</Sequence>
+</TryCatch.Try>
+<TryCatch.Catches>
+<Catch x:TypeArguments="s:Exception">
+<ActivityAction x:TypeArguments="s:Exception">
+<ActivityAction.Argument>
+<DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+</ActivityAction.Argument>
+<Sequence>
+<ui:LogMessage DisplayName="Log Message" Level="Error" Message="[&quot;Fresh run started but writing the monitor log failed: &quot; + exception.Message]" />
+<Rethrow />
+</Sequence>
+</ActivityAction>
+</Catch>
+</TryCatch.Catches>
+</TryCatch>
+<ui:LogMessage DisplayName="Log Message" Level="Info" Message="[&quot;Started Speed Optimization from scratch for &quot; + targetDate + &quot;: &quot; + reason]" />
+<TryCatch DisplayName="Try Catch - Fresh Start Notification">
+<TryCatch.Try>
+<Sequence>
+<ui:SendMail Bcc="{x:Null}" Cc="{x:Null}" Email="{x:Null}" MailMessage="{x:Null}" Name="{x:Null}" Password="{x:Null}" ReplyTo="{x:Null}" SecurePassword="{x:Null}" TimeoutMS="{x:Null}" UseOAuth="{x:Null}" Body="[&quot;Run &quot; + targetDate + &quot; had no landlines in the database, so the monitor started Speed Optimization from scratch (isRetrigger=false). It downloads the Splunk file and runs like a normal daily run.&lt;br/&gt;StartJobs status: &quot; + apiStatusCode.ToString]" DisplayName="Send SMTP Mail Message - Fresh Start" EnableSSL="True" From="[config(&quot;mailFrom&quot;).ToString]" IgnoreCRL="False" IsBodyHtml="True" Port="[config(&quot;smtpPort&quot;).ToObject(Of Int32)()]" SecureConnection="Auto" Server="[config(&quot;smtpServer&quot;).ToString]" Subject="[&quot;TE.Bitstream Speed Optimization Monitor - started from scratch &quot; + targetDate]" To="[config(&quot;notifyTo&quot;).ToString]">
+<ui:SendMail.Files>
+<scg:List x:TypeArguments="InArgument(x:String)" Capacity="4" />
+</ui:SendMail.Files>
+</ui:SendMail>
+</Sequence>
+</TryCatch.Try>
+<TryCatch.Catches>
+<Catch x:TypeArguments="s:Exception">
+<ActivityAction x:TypeArguments="s:Exception">
+<ActivityAction.Argument>
+<DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+</ActivityAction.Argument>
+<Sequence>
+<ui:LogMessage DisplayName="Log Message" Level="Warn" Message="[&quot;Fresh start notification mail failed: &quot; + exception.Message]" />
+</Sequence>
+</ActivityAction>
+</Catch>
+</TryCatch.Catches>
+</TryCatch>
+</Sequence>
+</If.Then>
+<If.Else>
+<Sequence>
+<ui:LogMessage DisplayName="Log Message" Level="Warn" Message="[&quot;Not starting Speed Optimization from scratch for &quot; + targetDate + &quot;: job(s) still active &quot; + activeJobIds + &quot; (the previous day's run, or a run that is already starting)&quot;]" />
+</Sequence>
+</If.Else>
+</If>
+</Sequence>
+</If.Then>
+<If.Else>
 <Sequence>
 <TryCatch DisplayName="Try Catch - Select Landlines To Reprocess">
 <TryCatch.Try>
@@ -568,6 +690,8 @@
 </TryCatch.Catches>
 </TryCatch>
 </Sequence>
+</If.Else>
+</If>
 </If.Else>
 </If>
 </Sequence>
